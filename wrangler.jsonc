@@ -1,0 +1,15 @@
+// Брифы для клиентов Obrazur Brands. Отдельный проект, с сайтом студии не связан.
+{
+  "name": "obrazur-brief",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  // Хранилище файлов клиентов. Без id: Cloudflare создаст его сам при первой выкладке
+  "kv_namespaces": [{ "binding": "FILES" }]
+}
