@@ -160,14 +160,14 @@ img { display: block; width: 100%; }
 @media (max-width: 1023px) {
   .top { height: 60px; }
   .top__logo { font-size: 28px; }
-  .theme-switch { top: 10px; width: 60px; height: 40px; }
+  .theme-switch { position: absolute; top: 10px; width: 60px; height: 40px; }
   .theme-switch__knob { width: 30px; height: 30px; }
   .theme-switch[aria-checked='true'] .theme-switch__knob { transform: translateX(20px); }
   .head { padding: 120px 0 60px; }
   .head h1, .head__text, .sec__side, .sec__main, .end__in, .done__a, .done__b { grid-column: 1 / -1; }
   .head__text { margin-top: 20px; }
   .sec { padding: 15px 0 60px; }
-  .sec__side { position: static; margin-bottom: 30px; padding-right: 70px; }
+  .sec__side { position: static; margin-bottom: 30px; }
   .sec__hint { margin-top: 10px; }
   .sec__main { row-gap: 40px; }
   .input { font-size: 16px; } /* меньше 16 — iPhone приближает страницу */
