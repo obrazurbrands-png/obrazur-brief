@@ -210,6 +210,23 @@
   }
   const asText = () => B.sections.map((s) => `${s.title.toUpperCase()}\n\n${s.items.map((q) => `${q.label}\n${answer(q) || '(no answer)'}`).join('\n\n')}`).join('\n\n\n');
 
+  // Для письма: только отвеченное, коротко
+  const asMail = () => items.filter(answer).map((q) => `${q.label.toUpperCase()}\n${answer(q)}`).join('\n\n');
+  // Для страницы ответов (/answers/): вопросы сохраняются вместе с ответами, чтобы поздние правки брифа ничего не сломали
+  const snapshot = () => ({
+    brand: A.name.trim(),
+    client: B.client,
+    sections: B.sections.map((s) => ({ title: s.title, items: s.items.map((q) => ({ type: q.type, label: q.label, value: value(q) })) })),
+  });
+  function value(q) {
+    const v = A[q.id];
+    if (q.type === 'files') return A.files.map(({ id, name, size }) => ({ id, name, size }));
+    if (q.type === 'scales') return q.pairs.filter(([a, b]) => `${a} / ${b}` in v).map(([a, b]) => [a, b, v[`${a} / ${b}`]]);
+    if (q.type === 'works') return q.options.filter((o) => (v || []).includes(o[1]));
+    if (q.type === 'many') return v || [];
+    return (v || '').trim();
+  }
+
   const copyBtn = () => {
     const t = el('span', {}, 'Copy my answers');
     return el('button', { type: 'button', class: 'btn', onclick: async () => {
@@ -241,10 +258,16 @@
     send.disabled = true;
     say(false, 'Sending…');
     try {
+      // страница ответов; если не сохранилась — письмо всё равно уйдёт, просто без ссылки
+      let link = '';
+      try {
+        const r = await fetch(`/api/${B.id}/answers`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snapshot()) });
+        if (r.ok) link = `OPEN THE BRIEF\n${(await r.json()).url}\n\n\n`;
+      } catch {}
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: B.formKey, subject: `${B.subject}, ${A.name.trim()}`, from_name: 'Obrazur Brands brief', name: B.client, message: asText() }),
+        body: JSON.stringify({ access_key: B.formKey, subject: `${B.subject}, ${A.name.trim()}`, from_name: 'Obrazur Brands brief', name: B.client, message: link + asMail() }),
       });
       const r = await res.json();
       if (!r.success) throw new Error(r.message);
@@ -274,7 +297,7 @@
         el('div', { class: 'sec__side' }, el('h2', { class: 't-title' }, s.title), s.hint && el('p', { class: 'sec__hint t-body muted' }, s.hint)),
         el('div', { class: 'sec__main' }, s.facts && facts(s.facts), ...s.items.map(question)))),
       el('section', { class: 'end' }, el('div', { class: 'end__in' }, row, trap, status,
-        el('p', { class: 'end__note muted' }, 'Your answers go to my inbox and are used only for this project. Uploaded files are stored with Cloudflare and deleted after 180 days.')))));
+        el('p', { class: 'end__note muted' }, 'Your answers go to my inbox and are used only for this project. Answers and files are stored with Cloudflare and deleted after 180 days.')))));
   const growAll = () => document.querySelectorAll('textarea').forEach(grow);
   growAll();
   document.fonts?.ready.then(growAll);

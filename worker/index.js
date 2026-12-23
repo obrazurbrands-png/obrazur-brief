@@ -6,23 +6,42 @@ const EXT =
   /\.(png|jpe?g|webp|gif|avif|heic|heif|tiff?|svg|pdf|ai|eps|psd|fig|sketch|indd|zip|docx?|pptx?|xlsx?|key|pages|numbers|txt|rtf|md|csv|mp3|wav|m4a|aac|flac|mp4|mov|webm|otf|ttf|woff2?)$/i;
 const INLINE = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
 
+const UUID = /^[0-9a-f-]{36}$/;
+
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const [, , brief, id] = url.pathname.split('/'); // /api/<бриф>/<файл>
+    const [, , brief, id, sub] = url.pathname.split('/'); // /api/<бриф>/<файл> или /api/<бриф>/answers/<ответы>
     if (!BRIEFS.includes(brief)) return json({ error: 'not_found' }, 404);
     if (!env.FILES) return json({ error: 'storage' }, 503);
 
-    if (request.method === 'GET' && /^[0-9a-f-]{36}$/.test(id || '')) return send(env, `${brief}/${id}`);
+    if (request.method === 'GET' && UUID.test(id || '')) return send(env, `${brief}/${id}`);
+
+    // готовые ответы: их показывает страница /answers/
+    if (request.method === 'GET' && id === 'answers' && UUID.test(sub || '')) {
+      const text = await env.FILES.get(`${brief}/answers/${sub}`);
+      return text ? new Response(text, { headers: { 'content-type': 'application/json', 'cache-control': 'private, no-store' } }) : json({ error: 'not_found' }, 404);
+    }
 
     // менять файлы можно только со страницы брифа
     if (request.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
 
-    if (request.method === 'DELETE' && /^[0-9a-f-]{36}$/.test(id || '')) {
+    if (request.method === 'DELETE' && UUID.test(id || '')) {
       await env.FILES.delete(`${brief}/${id}`);
       return json({ ok: true });
+    }
+    if (request.method === 'POST' && id === 'answers' && !sub) {
+      if (Number(request.headers.get('content-length')) > 500_000) return json({ error: 'size' }, 413);
+      let data;
+      try {
+        data = await request.json();
+      } catch {}
+      if (!data || !Array.isArray(data.sections)) return json({ error: 'data' }, 400);
+      const key = crypto.randomUUID();
+      await env.FILES.put(`${brief}/answers/${key}`, JSON.stringify({ ...data, sent: Date.now() }), { expirationTtl: KEEP });
+      return json({ url: `${url.origin}/answers/#${brief}/${key}` });
     }
     if (request.method === 'POST' && !id) {
       const size = Number(request.headers.get('content-length'));
