@@ -120,7 +120,7 @@ window.BRIEF = {
         ['Revisions', 'Up to two rounds on the logo and one on the brand concept. One round is one complete list of feedback, sent in a single message.'],
         ['Approvals', 'We approve each stage in writing before moving on. Changes to an approved stage count as extra work.'],
         ['Extra work', 'A new direction, extra revision rounds and added tasks are quoted separately. I start them only after you agree.'],
-        ['Timeline', 'Four weeks from the day I have both the deposit and the completed brief.'],
+        ['Timeline', 'Four weeks. Work starts after New Year, once I have the deposit and the completed brief.'],
         ['Payment', '50% deposit before work starts and 50% before I hand over the final files. The price and scope are set out in the invoice, and there is no separate contract.'],
         ['Rights', 'Full rights to the approved identity pass to you after the final payment.'],
         ['Fonts', 'If the project needs commercial fonts, you buy the licences yourself. They are not included in the price.'],
@@ -134,11 +134,13 @@ window.BRIEF = {
   ],
   done: {
     title: 'Thank you',
-    text: 'Your brief is on its way to me. I will read it carefully and write back with any questions.',
+    text: 'Your brief has been sent. There is nothing else you need to do for now.',
     steps: [
-      ['Logo', 'I study your goals and market and present two logo directions, each with its reasoning.'],
-      ['Brand concept', 'Once the logo is approved, we agree on colours, typography and graphics, and I show them together on mockups.'],
-      ['Guidelines', 'I put together the brand book and export all the files.'],
+      ['Now', 'I read your brief and study your market and competitors.'],
+      ['Questions', 'If anything is unclear, I write to you by email.'],
+      ['Invoice', 'I send you the invoice with the scope and price. The 50% deposit confirms the project.'],
+      ['After New Year', 'We start with the logo. I present two concepts and explain the thinking behind each.'],
+      ['Then', 'Once you approve the logo, I build the brand concept, followed by the guidelines and final files.'],
     ],
   },
 };
