@@ -121,7 +121,7 @@ window.BRIEF = {
         ['Approvals', 'We approve each stage in writing before moving on. Changes to an approved stage count as extra work.'],
         ['Extra work', 'A new direction, extra revision rounds and added tasks are quoted separately. I start them only after you agree.'],
         ['Timeline', 'Four weeks from the day I have both the deposit and the completed brief.'],
-        ['Payment', '50% deposit before work starts and 50% on completion. The price and scope are set out in the invoice, and there is no separate contract.'],
+        ['Payment', '50% deposit before work starts and 50% before I hand over the final files. The price and scope are set out in the invoice, and there is no separate contract.'],
         ['Rights', 'Full rights to the approved identity pass to you after the final payment.'],
         ['Fonts', 'If the project needs commercial fonts, you buy the licences yourself. They are not included in the price.'],
         ['Communication', 'In writing, by email or messenger, with one contact person on your side.'],
