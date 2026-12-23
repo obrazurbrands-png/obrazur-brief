@@ -3,6 +3,7 @@
 window.BRIEF = {
   id: 'music-k7q2m9',
   subject: 'Brand brief: music platform (George)',
+  client: 'George', // имя в письме; контакты клиента уже известны, в брифе их не спрашиваем
   email: 'obrazur@icloud.com',
   formKey: 'f0f584be-ad33-4626-be54-87da456d1fbc', // публичный ключ Web3Forms, тот же, что у формы на сайте
   title: 'Brand brief',
@@ -105,8 +106,6 @@ window.BRIEF = {
       title: 'Working together',
       hint: 'I work in writing and take feedback from one contact person on your side.',
       items: [
-        { id: 'contact', type: 'text', label: 'Contact person', auto: 'name', required: 'Please tell me who I will be writing to.' },
-        { id: 'contact_email', type: 'text', input: 'email', label: 'Their email', auto: 'email', required: 'Please enter an email like name@company.com.' },
         { id: 'approver', type: 'text', label: 'Who gives the final approval?', help: 'Name and role. If several people decide, list them all.', required: 'Please name the person who gives the final approval.' },
         { id: 'deadline', type: 'text', label: 'Is there a fixed launch date or event?' },
         { id: 'else', type: 'area', label: 'Anything else I should know?' },

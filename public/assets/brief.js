@@ -244,7 +244,7 @@
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: B.formKey, subject: `${B.subject}, ${A.name.trim()}`, from_name: 'Obrazur Brands brief', name: A.contact.trim(), email: A.contact_email.trim(), replyto: A.contact_email.trim(), message: asText() }),
+        body: JSON.stringify({ access_key: B.formKey, subject: `${B.subject}, ${A.name.trim()}`, from_name: 'Obrazur Brands brief', name: B.client, message: asText() }),
       });
       const r = await res.json();
       if (!r.success) throw new Error(r.message);
