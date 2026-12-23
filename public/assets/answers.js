@@ -49,7 +49,7 @@
     const empty = [];
     const parts = d.sections.map((s) => {
       const has = s.items.filter((q) => (q.value?.length ? true : (empty.push(q.label), false)));
-      return has.length && el('section', { class: 'sec' }, side(s.title), el('div', { class: 'sec__main' }, ...has.map((q) =>
+      return has.length && el('section', { class: 'sec' }, side(s.title), el('div', { class: 'sec__main' }, s.facts && el('dl', { class: 'facts' }, ...s.facts.map(([a, b]) => el('div', {}, el('dt', {}, a), el('dd', {}, b)))), ...has.map((q) =>
         el('div', { class: 'a' }, el('h3', { class: 'a__label muted' }, q.label), show[q.type] ? show[q.type](q.value, brief) : text(q.value)))));
     });
     const date = new Date(d.sent).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

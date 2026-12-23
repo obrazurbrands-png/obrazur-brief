@@ -104,11 +104,31 @@ window.BRIEF = {
     },
     {
       title: 'Working together',
-      hint: 'I work in writing and take feedback from one contact person on your side.',
       items: [
         { id: 'approver', type: 'text', label: 'Who gives the final approval?', help: 'Name and role. If several people decide, list them all.', required: 'Please name the person who gives the final approval.' },
         { id: 'deadline', type: 'text', label: 'Is there a fixed launch date or event?' },
         { id: 'else', type: 'area', label: 'Anything else I should know?' },
+      ],
+    },
+    {
+      // Условия — с сайта студии (Services: Brand identity и Working format). Цену сюда не пишем: репозиторий публичный
+      title: 'Terms of work',
+      hint: 'Please read these before you send the brief.',
+      facts: [
+        ['What you get', 'Logo system, colours, typography, graphics and patterns, key mockups, brand guidelines of 80+ pages, the master Figma file and exports in SVG, PNG and PDF.'],
+        ['Concepts', 'Two logo concepts, then one brand concept built on the logo you approve.'],
+        ['Revisions', 'Up to two rounds on the logo and one on the brand concept. One round is one complete list of feedback, sent in a single message.'],
+        ['Approvals', 'We approve each stage in writing before moving on. Changes to an approved stage count as extra work.'],
+        ['Extra work', 'A new direction, extra revision rounds and added tasks are quoted separately. I start them only after you agree.'],
+        ['Timeline', 'Four weeks from the day I have both the deposit and the completed brief.'],
+        ['Payment', '50% deposit before work starts and 50% on completion. The price and scope are set out in the invoice, and there is no separate contract.'],
+        ['Rights', 'Full rights to the approved identity pass to you after the final payment.'],
+        ['Fonts', 'If the project needs commercial fonts, you buy the licences yourself. They are not included in the price.'],
+        ['Communication', 'In writing, by email or messenger, with one contact person on your side.'],
+      ],
+      items: [
+        { id: 'terms', type: 'one', label: 'Do these terms work for you?', options: ['Yes, I agree', 'I have questions'], required: 'Please choose one of the answers.' },
+        { id: 'terms_note', type: 'area', label: 'Questions about the terms' },
       ],
     },
   ],

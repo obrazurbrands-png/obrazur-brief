@@ -48,7 +48,7 @@
     const err = document.getElementById(`${q.id}-err`);
     err.textContent = bad ? q.required : '';
     err.hidden = !bad;
-    document.getElementById(q.id).setAttribute('aria-invalid', String(bad));
+    document.getElementById(q.id)?.setAttribute('aria-invalid', String(bad)); // у выбора капсулами поля ввода нет
     return !bad;
   };
   const grow = (t) => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 1}px`; };
@@ -89,6 +89,7 @@
         } else A[q.id] = on() ? '' : name;
         save();
         sync();
+        if (q.required && valid(q)) mark(q);
       });
       b.sync = () => b.setAttribute('aria-pressed', String(on()));
       box.append(b);
@@ -190,7 +191,7 @@
     const plain = q.type === 'text' || q.type === 'area';
     const body = plain ? [field(q)] : q.type === 'scales' ? [scales(q)] : q.type === 'files' ? files() : picker(q, q.type === 'works' ? work : chip);
     const label = [q.label, q.required && el('span', { class: 'muted' }, ' (required)')];
-    return el('div', { class: `q q--${q.type}`, role: !plain && 'group', 'aria-labelledby': !plain && `${q.id}-label` },
+    return el('div', { class: `q q--${q.type}`, role: !plain && 'group', 'aria-labelledby': !plain && `${q.id}-label`, 'aria-describedby': !plain && q.required && `${q.id}-err` },
       el(plain ? 'label' : 'p', { class: 'q__label', id: `${q.id}-label`, for: plain && q.id }, ...label),
       q.help && el('p', { class: 'q__help', id: `${q.id}-help` }, q.help),
       el('div', { class: 'q__body' }, ...body),
@@ -216,7 +217,7 @@
   const snapshot = () => ({
     brand: A.name.trim(),
     client: B.client,
-    sections: B.sections.map((s) => ({ title: s.title, items: s.items.map((q) => ({ type: q.type, label: q.label, value: value(q) })) })),
+    sections: B.sections.map((s) => ({ title: s.title, facts: s.facts, items: s.items.map((q) => ({ type: q.type, label: q.label, value: value(q) })) })),
   });
   function value(q) {
     const v = A[q.id];
@@ -247,7 +248,7 @@
     if (send.disabled || trap.checked) return;
     const bad = items.filter((q) => q.required && !mark(q));
     if (bad.length) {
-      const go = (q) => { const f = document.getElementById(q.id); f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); };
+      const go = (q) => { const f = document.getElementById(q.id) || document.querySelector(`[aria-labelledby="${q.id}-label"] button`); f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); };
       say(true, bad.length === 1 ? 'One answer is still needed:' : `${bad.length} answers are still needed:`, ...bad.map((q) => el('button', { type: 'button', onclick: () => go(q) }, q.label)));
       go(bad[0]);
       return;
